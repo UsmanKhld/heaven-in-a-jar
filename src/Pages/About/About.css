@@ -1,180 +1,113 @@
-.about-page {
-	min-height: 100vh;
-	background-color: #fff;
-}
-
+/* About page */
 .about-hero {
-	height: 60vh;
-	background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-		url("/src/assets/chalkboard.png");
-	background-size: cover;
-	background-position: center;
-	display: flex;
-	flex-direction: column;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
 	align-items: center;
-	justify-content: center;
-	color: white;
-	text-align: center;
-	padding: 2rem;
-	font-family: "Dancing Script", cursive;
+	gap: 24px 40px;
 }
 
 .about-logo {
-	width: 200px;
-	margin-bottom: 2rem;
-	animation: fadeIn 1s ease-in;
-}
-
-.about-hero h1 {
-	font-size: 4rem;
-	font-weight: 700;
-	margin: 0;
-	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-.about-content {
-	max-width: 1200px;
-	margin: 0 auto;
-	padding: 4rem 2rem;
-}
-
-.about-section {
-	margin-bottom: 4rem;
-	opacity: 0;
-	transform: translateY(20px);
-	animation: fadeInUp 0.8s ease-out forwards;
-}
-
-.about-section:nth-child(2) {
-	animation-delay: 0.2s;
-}
-
-.about-section:nth-child(3) {
-	animation-delay: 0.4s;
-}
-
-.section-content {
-	display: flex;
-	flex-direction: column;
-	gap: 2rem;
-}
-
-.section-content h2 {
-	font-size: 2.5rem;
-	color: #333;
-	margin-bottom: 1rem;
-	position: relative;
-	display: inline-block;
-}
-
-.section-content h2::after {
-	content: "";
-	position: absolute;
-	bottom: -10px;
-	left: 0;
-	width: 60px;
-	height: 4px;
-	background-color: #ff6b6b;
-}
-
-.section-content p {
-	font-size: 1.1rem;
-	line-height: 1.8;
-	color: #666;
-}
-
-.section-image {
-	width: 100%;
-	max-width: 600px;
+	width: clamp(120px, 16vw, 200px);
 	height: auto;
-	border-radius: 10px;
-	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-	transition: transform 0.3s ease;
+	padding: 14px;
+	border-radius: 24px;
+	background: #f2e7d6;
 }
 
-.section-image:hover {
-	transform: scale(1.02);
-}
-
-.values-grid {
+.about-main {
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-	gap: 2rem;
-	margin-top: 2rem;
+	gap: clamp(48px, 7vw, 96px);
+	padding-bottom: clamp(56px, 8vw, 112px);
 }
 
-.value-card {
-	background: white;
-	padding: 2rem;
-	border-radius: 15px;
-	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-	transition: transform 0.3s ease;
+.about-story {
+	display: grid;
+	grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+	gap: clamp(24px, 5vw, 64px);
+	align-items: center;
 }
 
-.value-card:hover {
-	transform: translateY(-5px);
-}
-
-.value-image {
+.about-photo {
 	width: 100%;
-	height: 200px;
+	aspect-ratio: 4 / 3;
 	object-fit: cover;
-	border-radius: 10px;
-	margin-bottom: 1rem;
+	border-radius: 20px;
+	box-shadow: 0 0 0 1px var(--hj-line);
 }
 
-.value-card h3 {
-	color: #333;
-	font-size: 1.5rem;
-	margin-bottom: 1rem;
+.about-story h2,
+.about-mission h2 {
+	font-size: clamp(30px, 3.6vw, 42px);
+	margin: 0 0 16px;
 }
 
-.value-card p {
-	color: #666;
-	font-size: 1rem;
-	line-height: 1.6;
+.about-story p {
+	font-size: 17px;
+	color: var(--hj-ink-2);
+	margin: 0;
+	max-width: 54ch;
 }
 
-@keyframes fadeIn {
-	from {
-		opacity: 0;
-		transform: translateY(-20px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
+.about-mission {
+	padding: clamp(28px, 5vw, 56px);
+	border-radius: 24px;
+	background: linear-gradient(120deg, #2e1c0c, #1c1612);
+	box-shadow: 0 0 0 1px var(--hj-line);
 }
 
-@keyframes fadeInUp {
-	from {
-		opacity: 0;
-		transform: translateY(20px);
-	}
-	to {
-		opacity: 1;
-		transform: translateY(0);
-	}
+.about-mission p {
+	font-family: var(--hj-serif);
+	font-size: clamp(19px, 2vw, 23px);
+	line-height: 1.45;
+	color: var(--hj-ink);
+	margin: 0;
+	max-width: 60ch;
 }
 
-@media (max-width: 768px) {
+.about-values {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+	gap: clamp(16px, 2.4vw, 26px);
+}
+
+.about-value {
+	border-radius: 20px;
+	overflow: hidden;
+	background: var(--hj-card);
+	box-shadow: 0 0 0 1px var(--hj-line);
+}
+
+.about-value img {
+	width: 100%;
+	aspect-ratio: 16 / 10;
+	object-fit: cover;
+	display: block;
+}
+
+.about-value div {
+	padding: 20px 22px 24px;
+}
+
+.about-value h3 {
+	font-size: 24px;
+	margin: 0 0 8px;
+}
+
+.about-value p {
+	color: var(--hj-mute);
+	margin: 0;
+}
+
+@media (max-width: 760px) {
 	.about-hero {
-		height: 50vh;
-	}
-
-	.about-hero h1 {
-		font-size: 2.5rem;
+		grid-template-columns: minmax(0, 1fr);
 	}
 
 	.about-logo {
-		width: 150px;
+		grid-row: 1;
 	}
 
-	.section-content h2 {
-		font-size: 2rem;
-	}
-
-	.section-content p {
-		font-size: 1rem;
+	.about-story {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }

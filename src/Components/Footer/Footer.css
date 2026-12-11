@@ -1,7 +1,9 @@
 .footer {
-  background-color: black;
-  color: #FFEDD8;
-  padding: 2rem 0 0 0;
+  background-color: #0f0b09;
+  color: #f2e7d6;
+  padding: 3.5rem 0 0 0;
+  font-family: "Manrope", system-ui, sans-serif;
+  border-top: 1px solid #33281f;
 }
 
 .footer-content {
@@ -18,10 +20,11 @@
 }
 
 .footer-section h3 {
-  font-size: 1.2rem;
-  font-weight: 600;
+  font-size: 1.3rem;
+  font-weight: 500;
   margin-bottom: 1rem;
-  font-family: "Poppins", sans-serif;
+  font-family: "Fraunces", Georgia, serif;
+  color: #e8b872;
 }
 
 .footer-section p {
@@ -41,13 +44,14 @@
 }
 
 .social-link:hover {
-  color: #A47148;
+  color: #e8b872;
 }
 
 .footer-bottom {
   text-align: center;
   padding: 1rem 0;
-  border-top: 1px solid #E0C9A6;
+  border-top: 1px solid #33281f;
+  color: #b5a493;
   margin-top: 2rem;
 }
 

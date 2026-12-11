@@ -1,17 +1,52 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { HiShoppingCart, HiMenu, HiX } from "react-icons/hi";
 import hiajLogo from "../../assets/hiaj-logo.png";
 import "./Navbar.css";
 
-const Navbar = () => {
+// variant="overlay": see-through bar over the home page hero that turns solid once you scroll.
+const Navbar = ({ variant = "solid" }) => {
   const [isOpen, setIsOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
 
+  // Hide the bar while scrolling down, bring it back as soon as you scroll up.
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY;
+      if (y > lastY + 6 && y > 120) setHidden(true);
+      else if (y < lastY - 6 || y <= 120) setHidden(false);
+      setScrolled(y > 24);
+      lastY = y;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const navClass = [
+    "navbar",
+    variant === "overlay" ? "navbar--overlay" : "",
+    scrolled ? "navbar--scrolled" : "",
+    hidden && !isOpen ? "navbar--hidden" : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <nav className="navbar">
+    <nav className={navClass}>
       <div className="container mx-auto">
         <div className="nav-items flex items-center justify-between text-xl">
           {/* Left Side Navigation (hidden on mobile) */}

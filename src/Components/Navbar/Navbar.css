@@ -1,10 +1,78 @@
 .navbar {
-	background-color: #f3d5b5;
+	background-color: rgba(20, 15, 12, 0.96);
 	padding: 1rem 2rem;
-	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+	box-shadow: 0 1px 0 rgba(242, 231, 214, 0.08);
 	position: sticky;
 	top: 0;
 	z-index: 1000; /* Higher than map's z-index */
+	transition: transform 0.35s ease, background-color 0.35s ease,
+		box-shadow 0.35s ease, padding 0.35s ease;
+}
+
+/* slides out of view while scrolling down */
+.navbar--hidden {
+	transform: translateY(-100%);
+}
+
+/* cream links on every page */
+.navbar .nav-items a,
+.navbar .nav-items button,
+.navbar button {
+	color: #f2e7d6;
+}
+
+.navbar .nav-items a:hover {
+	color: #e8b872;
+}
+
+.navbar .logo {
+	transition: max-width 0.35s ease;
+}
+
+.navbar.navbar--scrolled {
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+}
+
+.navbar.navbar--scrolled .logo {
+	max-width: 110px;
+}
+
+/* mobile dropdown */
+.navbar div.block {
+	background-color: rgba(20, 15, 12, 0.96);
+	border-radius: 12px;
+}
+
+.navbar div.block a {
+	color: #f2e7d6;
+}
+
+.navbar div.block a:hover {
+	background-color: rgba(242, 231, 214, 0.1);
+}
+
+/* Overlay variant (home page): floats see-through over the hero, solid once scrolled */
+.navbar--overlay {
+	position: fixed;
+	left: 0;
+	right: 0;
+	background-color: transparent;
+	box-shadow: none;
+}
+
+.navbar--overlay.navbar--scrolled {
+	background-color: rgba(20, 15, 12, 0.92);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	box-shadow: 0 1px 0 rgba(242, 231, 214, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.navbar,
+	.navbar .logo {
+		transition: none;
+	}
 }
 
 .nav-items {

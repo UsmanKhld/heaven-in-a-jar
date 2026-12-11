@@ -1,24 +1,27 @@
 .map-wrapper {
-  background-color: rgb(29, 29, 29); /* Dark brown background */
+  background-color: #14100d;
+  padding: clamp(48px, 7vw, 96px) 0;
   display: flex;
   flex-direction: column; /* Stack elements vertically */
   justify-content: center;
   align-items: center;
-  height: 100vh; /* Full viewport height */
+  min-height: 80vh;
   z-index: 1;
 }
 
 .map-title {
-  color:#FFEDD8; /* White text color */
-  font-size: 4rem; /* Large font size */
-  margin-bottom: 2rem; /* Space below the title */
-  font-family: "Dancing Script", cursive;
+  color: #f2e7d6;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  font-family: "Fraunces", Georgia, serif;
 }
 
 .map-container {
   width: 80%; /* Centered map with 80% width */
-  height: 60%; /* Fixed height for the map */
-  border: 2px solid #3a1f1f; /* Optional border for styling */
-  border-radius: 8px; /* Rounded corners */
+  height: min(60vh, 520px);
+  border: 1px solid #33281f;
+  border-radius: 18px;
   z-index: 1;
 }

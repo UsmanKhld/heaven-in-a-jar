@@ -1,56 +1,63 @@
+/* Slideshow band under the home page hero */
 .spotlight-container {
 	width: 100%;
-	padding: 1rem 0; /* Reduced padding */
-	background-color: #ffedd8;
+	padding: clamp(48px, 7vw, 96px) clamp(16px, 4vw, 48px);
+	background-color: #14100d;
+	color: #f2e7d6;
 }
 
 .spotlight-content {
-	max-width: 900px; /* Reduced max-width */
+	max-width: 1100px;
 	margin: 0 auto;
-	text-align: center;
 }
 
 .spotlight-title {
-	font-size: 3rem; /* Reduced font size */
-	color: #040404;
-	margin-bottom: 1.5rem; /* Reduced margin */
-	letter-spacing: 0.15em; /* Adjusted letter spacing */
-	text-transform: uppercase;
-	font-family: "Dancing Script", cursive;
-	font-weight: 700;
+	font-family: "Fraunces", Georgia, serif;
+	font-weight: 500;
+	font-size: clamp(30px, 4vw, 46px);
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+	margin: 0 0 clamp(20px, 3vw, 32px);
+	text-wrap: balance;
 }
 
 .spotlight-carousel {
 	width: 100%;
+	border-radius: 18px;
+	overflow: hidden;
+	box-shadow: 0 0 0 1px #33281f, 0 30px 60px -30px #000;
+	/* Swiper's own controls, in the site's caramel */
+	--swiper-theme-color: #e8b872;
+	--swiper-navigation-color: #f2e7d6;
+	--swiper-pagination-color: #e8b872;
+	--swiper-pagination-bullet-inactive-color: #f2e7d6;
+	--swiper-pagination-bullet-inactive-opacity: 0.5;
+	--swiper-navigation-size: 26px;
+}
+
+.spotlight-carousel .swiper-button-prev,
+.spotlight-carousel .swiper-button-next {
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background: rgba(20, 16, 13, 0.55);
 }
 
 .spotlight-image-container {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	padding: 0 0.5rem; /* Reduced padding */
 }
 
 .spotlight-image {
-	max-width: 100%; /* Reduced max-width */
+	display: block;
+	width: 100%;
 	height: auto;
-	border-radius: 8px;
-	box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Slightly reduced shadow */
-	transition: transform 0.3s ease;
 }
 
-.spotlight-image:hover {
-	transform: scale(1.02);
-}
-
-/* Responsive Design */
 @media screen and (max-width: 768px) {
-	.spotlight-title {
-		font-size: 2rem; /* Reduced font size for smaller screens */
-		letter-spacing: 0.1em; /* Adjusted letter spacing */
-	}
-
-	.spotlight-image {
-		max-width: 90%; /* Adjusted for smaller screens */
+	.spotlight-carousel .swiper-button-prev,
+	.spotlight-carousel .swiper-button-next {
+		display: none;
 	}
 }

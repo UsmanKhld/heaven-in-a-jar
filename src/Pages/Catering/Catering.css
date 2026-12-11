@@ -1,129 +1,135 @@
-.catering-page {
-	min-height: 100vh;
-	background-color: #fff;
+/* Catering page */
+.catering-main {
+	padding-bottom: clamp(56px, 8vw, 112px);
 }
 
-.catering-hero {
-	background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-		url("../../assets/catering/tray.jpg") center/cover;
-	height: 50vh;
+.cat-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+	gap: clamp(16px, 2.4vw, 26px);
+}
+
+.cat-card {
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	text-align: center;
-	color: white;
-	padding: 0 20px;
+	border-radius: 20px;
+	overflow: hidden;
+	background: var(--hj-card);
+	box-shadow: 0 0 0 1px var(--hj-line);
 }
 
-.catering-hero h1 {
-	font-size: 5rem;
-	margin-bottom: 1rem;
-	font-weight: 900;
-	font-family: "Dancing Script", cursive;
+.cat-media {
+	aspect-ratio: 4 / 3;
+	background: var(--hj-card-2);
+	overflow: hidden;
 }
 
-.catering-hero p {
-	font-size: 1.5rem;
-	max-width: 600px;
+.cat-media img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
 }
 
-.catering-content {
-	max-width: 1200px;
-	margin: 0 auto;
-	padding: 4rem 2rem;
-}
-
-.catering-section {
-	margin-bottom: 4rem;
-	padding: 2rem;
-	background-color: #fff;
-}
-
-.section-content {
+.cat-body {
 	display: flex;
 	flex-direction: column;
+	flex: 1;
+	padding: 20px 22px 22px;
+}
+
+.cat-body h2 {
+	font-size: 24px;
+	margin: 0 0 8px;
+}
+
+.cat-body p {
+	font-size: 15px;
+	color: var(--hj-mute);
+	margin: 0 0 18px;
+}
+
+.cat-foot {
+	margin-top: auto;
+	padding-top: 14px;
+	border-top: 1px solid var(--hj-line);
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 4px 16px;
+	font-size: 14px;
+	color: var(--hj-mute);
+}
+
+.cat-price b {
+	font-family: var(--hj-serif);
+	font-size: 24px;
+	font-weight: 500;
+	color: var(--hj-gold);
+}
+
+.cat-price,
+.cat-detail {
+	white-space: nowrap;
+}
+
+.cat-contact {
+	margin-top: clamp(40px, 6vw, 72px);
+	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	text-align: center;
+	justify-content: space-between;
+	gap: 20px 32px;
+	padding: clamp(24px, 4vw, 44px);
+	border-radius: 24px;
+	background: linear-gradient(120deg, #2e1c0c, #1c1612);
+	box-shadow: 0 0 0 1px var(--hj-line);
 }
 
-.section-content h2 {
-	font-size: 2.5rem;
-	color: #333;
-	margin-bottom: 1.5rem;
+.cat-contact h2 {
+	font-size: clamp(28px, 3.4vw, 40px);
+	margin: 0 0 8px;
 }
 
-.section-content p {
-	font-size: 1.1rem;
-	color: #666;
-	max-width: 600px;
-	margin-bottom: 2rem;
-	line-height: 1.6;
+.cat-contact p {
+	color: var(--hj-ink-2);
+	margin: 0;
+	max-width: 52ch;
 }
 
-.section-image {
-	max-width: 100%;
-	height: auto;
-	border-radius: 8px;
-	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-	transition: transform 0.3s ease;
+.cat-dialog h2 {
+	font-size: 30px;
+	margin: 0 0 8px;
 }
 
-.section-image:hover {
-	transform: scale(1.02);
+.cat-dialog p {
+	color: var(--hj-ink-2);
+	margin: 0 0 20px;
 }
 
-.catering-contact {
-	text-align: center;
-	padding: 3rem;
-	background-color: #f8f9fa;
-	border-radius: 10px;
-	margin-top: 2rem;
+.cat-dialog dl {
+	display: grid;
+	gap: 14px;
+	margin: 0;
+	padding-top: 18px;
+	border-top: 1px solid var(--hj-line);
 }
 
-.catering-contact h2 {
-	font-size: 2.5rem;
-	color: #333;
-	margin-bottom: 1.5rem;
+.cat-dialog dt {
+	font-size: 14px;
+	color: var(--hj-mute);
 }
 
-.catering-contact p {
-	font-size: 1.1rem;
-	color: #666;
-	max-width: 600px;
-	margin: 0 auto 2rem;
-	line-height: 1.6;
+.cat-dialog dd {
+	margin: 0;
+	font-size: 17px;
+	overflow-wrap: anywhere;
 }
 
-.contact-button {
-	background-color: #ff6b6b;
-	color: white;
-	border: none;
-	padding: 1rem 2rem;
-	font-size: 1.1rem;
-	border-radius: 5px;
-	cursor: pointer;
-	transition: background-color 0.3s ease;
-}
-
-.contact-button:hover {
-	background-color: #ff5252;
-}
-
-@media (max-width: 768px) {
-	.catering-hero h1 {
-		font-size: 2.5rem;
-	}
-
-	.catering-hero p {
-		font-size: 1.2rem;
-	}
-
-	.section-content h2 {
-		font-size: 2rem;
-	}
-
-	.catering-section {
-		padding: 1.5rem;
-	}
+.cat-dialog a {
+	color: var(--hj-ink);
+	text-decoration: underline;
+	text-decoration-color: var(--hj-gold);
+	text-underline-offset: 4px;
 }

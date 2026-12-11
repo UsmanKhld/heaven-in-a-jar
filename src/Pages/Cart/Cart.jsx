@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Navbar from "../../Components/Navbar/Navbar";
+import Footer from "../../Components/Footer/Footer";
 import "./Cart.css";
 
 const Cart = () => {
@@ -66,11 +67,23 @@ const Cart = () => {
 	};
 
 	return (
-		<div className="cart-page">
+		<div className="page cart-page">
 			<Navbar />
-			<div className="text-white flex justify-center mt-10">
-				Online ordering will be available soon, stay tuned!
-			</div>
+			<header className="page-hero">
+				<h1>Your cart</h1>
+			</header>
+			<main className="wrap cart-main">
+				<section className="cart-empty">
+					<h2>Online ordering is coming soon</h2>
+					<p>
+						Online ordering will be available soon, stay tuned! In the
+						meantime, visit us at 3159 Hwy 6 # B, Sugar Land, TX.
+					</p>
+					<a href="/menu" className="btn">
+						Browse the menu
+					</a>
+				</section>
+			</main>
 			{/* <div className="cart-container">
         <h1 className="cart-title">Your Cart</h1>
         {cartItems.length === 0 ? (
@@ -123,6 +136,7 @@ const Cart = () => {
           </>
         )}
       </div> */}
+			<Footer />
 		</div>
 	);
 };

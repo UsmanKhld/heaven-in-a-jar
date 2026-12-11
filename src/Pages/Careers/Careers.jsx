@@ -73,121 +73,132 @@ const Careers = () => {
   };
 
   return (
-    <div className="careers-page">
+    <div className="page careers-page">
       <Navbar />
-      <div className="careers-hero">
-        <h1>Join Our Team</h1>
-        <p>Be part of creating sweet moments for our customers</p>
-      </div>
+      <header className="page-hero">
+        <h1>Join our team</h1>
+        <p>Be part of creating sweet moments for our customers.</p>
+      </header>
 
-      <div className="careers-content">
-        <section className="careers-form-section">
-          <h2>Job Application</h2>
+      <main className="wrap careers-main">
+        <section className="careers-card" aria-labelledby="careers-form-title">
+          <h2 id="careers-form-title">Job application</h2>
           {submitStatus === "success" && (
-            <div className="success-message">
-              Thank you for your application! We'll be in touch soon.
-            </div>
+            <p className="careers-msg careers-msg--ok" role="status">
+              Thank you for your application! We&apos;ll be in touch soon.
+            </p>
           )}
           {submitStatus === "error" && (
-            <div className="error-message">
+            <p className="careers-msg careers-msg--err" role="alert">
               There was an error submitting your application. Please try again
               later.
-            </div>
+            </p>
           )}
-          <form onSubmit={handleSubmit} className="application-form">
-            <div className="form-group">
-              <label htmlFor="name">Full Name</label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                disabled={isSubmitting}
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="dob">Date of Birth</label>
-              <input
-                type="date"
-                id="dob"
-                name="dob"
-                value={formData.dob}
-                onChange={handleChange}
-                required
-                disabled={isSubmitting}
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="email">Email Address</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                disabled={isSubmitting}
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="phone">Phone Number</label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                value={formData.phone}
-                onChange={handleChange}
-                required
-                disabled={isSubmitting}
-              />
-            </div>
-
-            <div className="form-group">
-              <label>Preferred Shift</label>
-              <div className="shift-options">
-                <label className="shift-option">
-                  <input
-                    type="radio"
-                    name="shift"
-                    value="morning"
-                    checked={formData.shift === "morning"}
-                    onChange={handleChange}
-                    required
-                    disabled={isSubmitting}
-                  />
-                  Morning 11 AM - 5 PM (Select if you are interested in making
-                  desserts)
-                </label>
-                <label className="shift-option">
-                  <input
-                    type="radio"
-                    name="shift"
-                    value="evening"
-                    checked={formData.shift === "evening"}
-                    onChange={handleChange}
-                    disabled={isSubmitting}
-                  />
-                  Evening 5 PM - 10 PM (Select if you are interested in a
-                  customer facing role)
-                </label>
+          <form onSubmit={handleSubmit} className="careers-form">
+            <div className="careers-row">
+              <div className="field">
+                <label htmlFor="name">Full name</label>
+                <input
+                  className="input"
+                  type="text"
+                  id="name"
+                  name="name"
+                  autoComplete="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  disabled={isSubmitting}
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="dob">Date of birth</label>
+                <input
+                  className="input"
+                  type="date"
+                  id="dob"
+                  name="dob"
+                  value={formData.dob}
+                  onChange={handleChange}
+                  required
+                  disabled={isSubmitting}
+                />
               </div>
             </div>
 
+            <div className="careers-row">
+              <div className="field">
+                <label htmlFor="email">Email address</label>
+                <input
+                  className="input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  autoComplete="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  disabled={isSubmitting}
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="phone">Phone number</label>
+                <input
+                  className="input"
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  autoComplete="tel"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  required
+                  disabled={isSubmitting}
+                />
+              </div>
+            </div>
+
+            <fieldset className="careers-shifts">
+              <legend>Preferred shift</legend>
+              <label className="careers-shift">
+                <input
+                  type="radio"
+                  name="shift"
+                  value="morning"
+                  checked={formData.shift === "morning"}
+                  onChange={handleChange}
+                  required
+                  disabled={isSubmitting}
+                />
+                <span>
+                  <b>Morning, 11 AM to 5 PM</b>
+                  Choose this if you are interested in making desserts.
+                </span>
+              </label>
+              <label className="careers-shift">
+                <input
+                  type="radio"
+                  name="shift"
+                  value="evening"
+                  checked={formData.shift === "evening"}
+                  onChange={handleChange}
+                  disabled={isSubmitting}
+                />
+                <span>
+                  <b>Evening, 5 PM to 10 PM</b>
+                  Choose this if you are interested in a customer-facing role.
+                </span>
+              </label>
+            </fieldset>
+
             <button
               type="submit"
-              className="submit-button"
+              className="btn btn--block"
               disabled={isSubmitting}
             >
-              {isSubmitting ? "Submitting..." : "Submit Application"}
+              {isSubmitting ? "Submitting…" : "Submit application"}
             </button>
           </form>
         </section>
-      </div>
+      </main>
       <Footer />
     </div>
   );

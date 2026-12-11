@@ -28,8 +28,11 @@ const Spotlight = () => {
   ];
 
   return (
-    <div className="spotlight-container">
+    <section className="spotlight-container" aria-labelledby="spotlight-title">
       <div className="spotlight-content">
+        <h2 id="spotlight-title" className="spotlight-title">
+          {"What's new at Heaven in a Jar"}
+        </h2>
         <Swiper
           modules={[Navigation, Pagination, Autoplay]}
           navigation
@@ -51,7 +54,7 @@ const Spotlight = () => {
           ))}
         </Swiper>
       </div>
-    </div>
+    </section>
   );
 };
 

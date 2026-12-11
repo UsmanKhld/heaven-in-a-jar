@@ -1,121 +1,110 @@
-.ha_container {
-	height: 90vh; /* Increased height */
-	width: 100%;
-	position: relative;
+/* About section near the bottom of the home page */
+.ha {
+	background-color: #1c1612;
+	color: #f2e7d6;
+	padding: clamp(56px, 8vw, 112px) clamp(16px, 4vw, 48px);
+	font-family: "Manrope", system-ui, sans-serif;
 }
 
-.ha_background {
-	height: 100%;
-	width: 100%;
-	background-image: url("../../assets/Store.jpg");
-	background-size: cover;
-	background-position: center;
-	background-repeat: no-repeat;
-	position: relative;
-}
-
-/* This creates the darkening overlay */
-.ha_background::before {
-	content: "";
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	background-color: rgba(
-		0,
-		0,
-		0,
-		0.5
-	); /* Adjust the last value (0.5) for darkness level */
-}
-
-.ha_content {
-	position: relative;
-	z-index: 1;
-	color: white;
-	text-align: center;
-	padding: 2rem;
-	height: 100%;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
+.ha-inner {
+	max-width: 1100px;
+	margin: 0 auto;
+	display: grid;
+	grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+	gap: clamp(28px, 5vw, 72px);
 	align-items: center;
-
-	text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.9); /* Adjust values for desired effect */
 }
 
-.ha_content h1 {
-	font-family: "Dancing Script", cursive;
-	font-weight: 700;
-	font-size: 5rem;
-	margin-bottom: 1rem;
+.ha-photo {
+	display: block;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 18px;
+	box-shadow: 0 0 0 1px #33281f, 0 30px 60px -30px #000;
 }
 
-.ha_content p {
-	font-size: 1.5rem;
-	margin-bottom: 0.5rem;
+.ha-text h2 {
+	font-family: "Fraunces", Georgia, serif;
+	font-weight: 500;
+	font-size: clamp(32px, 4vw, 48px);
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+	margin: 0 0 18px;
 }
 
-.ha_info {
-	margin-top: 2rem;
+.ha-text p {
+	margin: 0 0 14px;
+	font-size: 17px;
+	line-height: 1.6;
+	color: #e2d6c5;
+	max-width: 46ch;
 }
 
-.ha_info p {
-	font-size: 1.5rem;
-	margin: 0.5rem 0;
+.ha-text .ha-lead {
+	font-family: "Fraunces", Georgia, serif;
+	font-size: clamp(20px, 2.2vw, 24px);
+	line-height: 1.35;
+	color: #f2e7d6;
 }
 
-/* Media Queries for Responsive Text */
-@media screen and (max-width: 1200px) {
-	.ha_content h1 {
-		font-size: 4rem;
-	}
-
-	.ha_content p {
-		font-size: 1.3rem;
-	}
-
-	.ha_info p {
-		font-size: 1.5rem;
-	}
+.ha-facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px 40px;
+	margin: 26px 0 28px;
+	padding-top: 20px;
+	border-top: 1px solid #3a2c22;
 }
 
-@media screen and (max-width: 768px) {
-	.ha_content h1 {
-		font-size: 3rem;
-	}
-
-	.ha_content p {
-		font-size: 1.1rem;
-	}
-
-	.ha_info p {
-		font-size: 1.3rem;
-	}
+.ha-facts dt {
+	font-size: 14px;
+	color: #b5a493;
+	margin-bottom: 2px;
 }
 
-@media screen and (max-width: 480px) {
-	.ha_content h1 {
-		font-size: 2.5rem;
-	}
-
-	.ha_content p {
-		font-size: 1rem;
-	}
-
-	.ha_info p {
-		font-size: 1.1rem;
-	}
-
-	.ha_content {
-		padding: 1rem;
-	}
+.ha-facts dd {
+	margin: 0;
+	font-size: 16px;
 }
 
-/* Media Queries for Larger Screens */
-@media screen and (min-width: 1200px) {
-	.ha_container {
-		height: 100vh; /* Full height for larger screens */
+.ha-facts a {
+	color: #f2e7d6;
+	text-decoration: underline;
+	text-decoration-color: #e8b872;
+	text-underline-offset: 4px;
+}
+
+.ha-facts a:hover {
+	color: #e8b872;
+}
+
+.ha-btn {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 26px;
+	border-radius: 999px;
+	border: 1px solid #e8b872;
+	color: #f2e7d6;
+	font-weight: 600;
+	font-size: 15px;
+	text-decoration: none;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.ha-btn:hover {
+	background-color: #e8b872;
+	color: #14100d;
+}
+
+.ha a:focus-visible {
+	outline: 2px solid #e8b872;
+	outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+	.ha-inner {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }

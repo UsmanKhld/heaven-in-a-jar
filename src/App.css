@@ -104,3 +104,91 @@
 .item-card button:hover {
 	background-color: #0056b3;
 }
+
+/* Admin price editing */
+.price-editor {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 10px;
+	margin-bottom: 15px;
+}
+
+.price-field {
+	display: flex;
+	flex-direction: column;
+	font-size: 13px;
+	color: #555;
+}
+
+.price-input {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	color: #222;
+}
+
+.price-editor input,
+.bulk-price input,
+.bulk-price select {
+	width: 72px;
+	padding: 5px 7px;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	font-size: 14px;
+	color: #222;
+	background: white;
+}
+
+.bulk-price select {
+	width: auto;
+}
+
+.price-editor input[aria-invalid="true"] {
+	border-color: #dc3545;
+}
+
+.item-card .price-save,
+.bulk-price button {
+	width: auto;
+	background-color: #198754;
+	color: white;
+	border: none;
+	padding: 6px 12px;
+	border-radius: 4px;
+	cursor: pointer;
+}
+
+.item-card .price-save:disabled,
+.bulk-price button:disabled {
+	background-color: #9db8a9;
+	cursor: not-allowed;
+}
+
+.item-card .price-msg,
+.price-msg {
+	flex-basis: 100%;
+	margin: 0;
+	font-size: 13px;
+	color: #555;
+}
+
+.price-msg--error {
+	color: #dc3545 !important;
+}
+
+.bulk-price {
+	margin-top: 10px;
+	padding: 12px 15px;
+	border: 1px dashed #bbb;
+	border-radius: 8px;
+	background: #fafafa;
+}
+
+.bulk-price-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+	margin: 8px 0;
+}
